@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Uswatun Hasanah</title>
+    <style>
+        /* Pengaturan Dasar & Smooth Scroll */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f4f6fb;
+            color: #2d3748;
+            line-height: 1.6;
+        }
+
+        /* 1. Navigasi Atas (Navbar) */
+        nav {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #5a67d8;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #5a67d8;
+        }
+
+        /* 2. Bagian Utama (Hero Section) */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .hero-text h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .hero-text p {
+            font-size: 17px;
+            opacity: 0.9;
+            margin-bottom: 25px;
+            max-width: 550px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #5a67d8;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            min-width: 260px;
+        }
+
+        /* Mengatur gambar o.jpeg agar tampil elegan */
+        .hero-image img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 30px;
+            border: 6px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Pengaturan Umum Tiap Bagian (Section) */
+        section {
+            padding: 70px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 45px;
+            font-size: 16px;
+        }
+
+        /* 3. Bagian Tentang Saya */
+        .about-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 850px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-item span {
+            display: block;
+            font-size: 13px;
+            color: #718096;
+            margin-bottom: 4px;
+        }
+
+        .info-item strong {
+            font-size: 16px;
+            color: #2d3748;
+        }
+
+        /* 4. Bagian Keahlian (Skills) */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 28px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .skill-icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .skill-card h3 {
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+
+        .skill-card p {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        /* 5. Bagian Galeri & Proyek */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 20px;
+        }
+
+        .project-content h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .project-content p {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        /* 6. Bagian Kontak & Footer */
+        .contact-box {
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+            color: white;
+            padding: 45px 30px;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-box h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .contact-box p {
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .social-btn:hover {
+            background: white;
+            color: #5a67d8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #1a202c;
+            color: #a0aec0;
+            font-size: 14px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <nav>
+        <a href="#" class="logo">wawa.imup</a>
+        <ul class="nav-links">
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#keahlian">coba</a></li>
+            <li><a href="#galeri">coba</a></li>
+            <li><a href="#kontak">eh bisa</a></li>
+        </ul>
+    </nav>
+
+    <!-- Bagian Utama (Hero) -->
+    <header class="hero">
+        <div class="hero-text">
+            <span class="hero-badge">Mahasiswi Teknik Informatika</span>
+            <h1>Halo, Saya Uswatun Hasanah</h1>
+            <p>
+                Selamat datang di website portofolio pribadi saya. Saat ini saya menempuh pendidikan di UNIVERSITAS HAMZANWADI terkhusus fakultas teknik saya Kelas A Semester 3 dan sedang mendalami pengembangan web modern.
+            </p>
+            <a href="#tentang" class="btn-primary">Kenali Saya Lebih Jauh</a>
+        </div>
+        <div class="hero-image">
+            <!-- Memanggil file gambar o.jpeg dari folder Anda -->
+            <img src="o.jpeg" alt="Foto Uswatun Hasanah">
+        </div>
+    </header>
+
+    <!-- Bagian Tentang Saya -->
+    <section id="tentang">
+        <h2 class="section-title">Biodata & Akademik</h2>
+        <p class="section-subtitle">Informasi singkat mengenai latar belakang pendidikan saya</p>
+        
+        <div class="about-card">
+            <div class="info-item">
+                <span>Nama Lengkap</span>
+                <strong>Uswatun Hasanah</strong>
+            </div>
+            <div class="info-item">
+                <span>Program Studi</span>
+                <strong>Teknik Informatika</strong>
+            </div>
+            <div class="info-item">
+                <span>Kelas & Semester</span>
+                <strong>Kelas A - Semester 3</strong>
+            </div>
+            <div class="info-item">
+                <span>Motivasi</span>
+                <strong>cobaan harus dicobain</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Keahlian -->
+    <section id="keahlian">
+        <h2 class="section-title">harus baca ini si</h2>
+        <p class="section-subtitle">"Di antara deretan baris kode yang sunyi dan logika yang terus diuji, aku merangkai masa depan. Setiap eror bukan tanda untuk berhenti, melainkan jeda untuk memahami. Sebab dari ketekunan hari ini, kelak lahir karya yang memberi arti."</p>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon">🌐</div>
+                <h3>wawa</h3>
